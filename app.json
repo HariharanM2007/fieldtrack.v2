@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "fieldtrack",
+    "name": "Field Visit Tracker",
     "slug": "fieldtrack",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "fieldtrack",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -38,9 +38,23 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Used to record your location at each visit step."
+          "locationWhenInUsePermission": "Used to record your location at each work action and while a session is active.",
+          "locationAlwaysAndWhenInUsePermission": "Used to record your route while a work session is active, including when the app is in the background.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Used to take a geotagged work-evidence photo.",
+          "microphonePermission": false
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-sharing",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
